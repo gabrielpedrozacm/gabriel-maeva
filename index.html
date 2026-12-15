@@ -848,7 +848,7 @@ footer p{font-style:italic;font-size:18px;max-width:46ch}
       <div class="sec-head" style="margin-bottom:0">
         <div class="eyebrow"><span lang="pt">Check-in online</span><span lang="fr">Enregistrement en ligne</span><span lang="en">Online check-in</span></div>
         <h2 class="h2"><span lang="pt">Confirme a sua presença</span><span lang="fr">Confirmez votre présence</span><span lang="en">Confirm your attendance</span></h2>
-        <p class="lead"><span lang="pt">Preencha o formulário e receba o seu cartão de embarque. Depois é só enviá-lo aos noivos por WhatsApp.</span><span lang="fr">Remplissez le formulaire pour recevoir votre carte d’embarquement, puis envoyez-la aux mariés par WhatsApp.</span><span lang="en">Fill in the form to receive your boarding pass, then send it to the couple on WhatsApp.</span></p>
+        <p class="lead"><span lang="pt">Preencha o formulário e receba o seu cartão de embarque. A sua resposta chega diretamente aos noivos.</span><span lang="fr">Remplissez le formulaire pour recevoir votre carte d’embarquement. Votre réponse arrive directement aux mariés.</span><span lang="en">Fill in the form to receive your boarding pass. Your reply goes straight to the couple.</span></p>
       </div>
       <ol class="steps">
         <li><i>1</i><div><b><span lang="pt">Dados dos passageiros</span><span lang="fr">Les passagers</span><span lang="en">Passenger details</span></b><span><span lang="pt">Os nomes de quem vem convosco.</span><span lang="fr">Les noms de ceux qui vous accompagnent.</span><span lang="en">The names of everyone coming with you.</span></span></div></li>
@@ -955,7 +955,7 @@ footer p{font-style:italic;font-size:18px;max-width:46ch}
           <p class="sent-ok" id="sent-ok" hidden></p>
           <div class="btns">
             <button class="btn dark" type="button" id="save-bp"><span lang="pt">Guardar como imagem</span><span lang="fr">Enregistrer en image</span><span lang="en">Save as image</span></button>
-            <a class="btn olive" id="wa" href="#" target="_blank" rel="noopener"><span lang="pt">Enviar por WhatsApp</span><span lang="fr">Envoyer par WhatsApp</span><span lang="en">Send via WhatsApp</span></a>
+            <a class="btn olive" id="wa" hidden href="#" target="_blank" rel="noopener"><span lang="pt">Enviar por WhatsApp</span><span lang="fr">Envoyer par WhatsApp</span><span lang="en">Send via WhatsApp</span></a>
             <button class="btn line" type="button" id="edit"><span lang="pt">Editar</span><span lang="fr">Modifier</span><span lang="en">Edit</span></button>
           </div>
           <p class="hint save-tip"><span lang="pt">No iPhone, toque em «Guardar imagem» para o ter nas Fotografias.</span><span lang="fr">Sur iPhone, touchez « Enregistrer l’image » pour la retrouver dans Photos.</span><span lang="en">On iPhone, tap “Save Image” to keep it in Photos.</span></p>
@@ -1213,7 +1213,8 @@ footer p{font-style:italic;font-size:18px;max-width:46ch}
   }
   function sendRsvp(){
     var ok=document.getElementById('sent-ok'), fr=isFr();
-    if(!RSVP_ENDPOINT){ ok.hidden=true; return; }
+    var wa=document.getElementById('wa'); wa.hidden=true;
+    if(!RSVP_ENDPOINT){ ok.hidden=true; wa.hidden=false; return; }
     var body=new URLSearchParams(); Object.keys(data).forEach(function(k){ if(k!=='exec'&&k!=='crew') body.append(k,data[k]); });
     var tag=(data.crew?(crewAccepted?'[PADRINHOS ✦ ACEITE] ':'[100.000 MILHAS] '):'')+(data.exec?'[EXECUTIVA ✦] ':'');
     if(tag) body.set('mensagem',tag+(data.mensagem||''));
@@ -1221,9 +1222,9 @@ footer p{font-style:italic;font-size:18px;max-width:46ch}
     var bad=T3('Não conseguimos confirmar o registo. Envie também a resposta por WhatsApp.','Votre enregistrement n’a pas pu être confirmé. Envoyez aussi votre réponse par WhatsApp.','We couldn’t confirm your check-in. Please also send your reply via WhatsApp.');
     ok.hidden=false; ok.textContent=T3('A enviar para a torre de controle…','Envoi à la tour de contrôle…','Sending to the control tower…');
     fetch(RSVP_ENDPOINT,{method:'POST',body:body}).then(function(r){return r.json()}).then(function(j){
-      ok.textContent=(j&&j.ok)?good:bad;
+      ok.textContent=(j&&j.ok)?good:bad; wa.hidden=!!(j&&j.ok);
     }).catch(function(){
-      fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:body}).then(function(){ok.textContent=T3('Check-in enviado. Para ter a certeza, envie também a resposta por WhatsApp.','Enregistrement envoyé. Pour être sûr, envoyez aussi votre réponse par WhatsApp.','Check-in sent. To be safe, please also send your reply via WhatsApp.');}).catch(function(){ok.textContent=bad;});
+      fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:body}).then(function(){ok.textContent=good;}).catch(function(){ok.textContent=bad; wa.hidden=false;});
     });
   }
   function crewNames(v){ var p=crewProfile(v); return p?p.caps:''; }
