@@ -402,6 +402,7 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px
 .send p{font-size:16px;color:var(--muted)}
 .sent-ok{font-family:var(--caps);font-size:11.5px;letter-spacing:.18em;color:var(--olive)}
 .hint{font-size:16px;color:var(--muted)}
+.save-tip{font-size:14.5px;margin-top:10px}
 
 /* PLAYLIST */
 .playlist{background:var(--olive-deep);color:var(--on-dark)}
@@ -953,10 +954,11 @@ footer p{font-style:italic;font-size:18px;max-width:46ch}
           <p class="exec-note" id="exec-note" hidden><span lang="pt">✦ Bem-vindo à Classe Executiva. Guarde este cartão no telemóvel e traga-o consigo no dia do casamento: vai precisar dele.</span><span lang="fr">✦ Bienvenue en Classe Affaires. Gardez cette carte dans votre téléphone et apportez-la le jour du mariage : vous en aurez besoin.</span><span lang="en">✦ Welcome to Business Class. Keep this pass on your phone and bring it with you on the wedding day: you will need it.</span></p>
           <p class="sent-ok" id="sent-ok" hidden></p>
           <div class="btns">
-            <button class="btn dark" type="button" id="save-bp"><span lang="pt">Guardar cartão</span><span lang="fr">Enregistrer la carte</span><span lang="en">Save boarding pass</span></button>
+            <button class="btn dark" type="button" id="save-bp"><span lang="pt">Guardar como imagem</span><span lang="fr">Enregistrer en image</span><span lang="en">Save as image</span></button>
             <a class="btn olive" id="wa" href="#" target="_blank" rel="noopener"><span lang="pt">Enviar por WhatsApp</span><span lang="fr">Envoyer par WhatsApp</span><span lang="en">Send via WhatsApp</span></a>
             <button class="btn line" type="button" id="edit"><span lang="pt">Editar</span><span lang="fr">Modifier</span><span lang="en">Edit</span></button>
           </div>
+          <p class="hint save-tip"><span lang="pt">No iPhone, toque em «Guardar imagem» para o ter nas Fotografias.</span><span lang="fr">Sur iPhone, touchez « Enregistrer l’image » pour la retrouver dans Photos.</span><span lang="en">On iPhone, tap “Save Image” to keep it in Photos.</span></p>
           <p class="hint" id="copy-note" aria-live="polite"></p>
           <button class="btn line" type="button" id="copy-msg" hidden><span lang="pt">Copiar mensagem</span><span lang="fr">Copier le message</span><span lang="en">Copy message</span></button>
           <textarea id="msg-preview" readonly aria-label="Mensagem" hidden></textarea>
