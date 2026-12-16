@@ -18,8 +18,10 @@
 <body>
 <style>
 /* velvet curtain opening */
-.cv{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;--eio:cubic-bezier(.77,0,.175,1);--eo:cubic-bezier(.23,1,.32,1)}
-.cv-h{position:absolute;top:0;bottom:0;width:50.6%;background:#3b0d15 url(velvet.webp) 0 0/auto 100% repeat-x;transition:transform 1.5s var(--eio),filter 1.5s var(--eio);will-change:transform}
+.cv{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;--eio:cubic-bezier(.77,0,.175,1);--eo:cubic-bezier(.23,1,.32,1);--cvq:cubic-bezier(.62,.04,.24,1)}
+.cv-h{position:absolute;top:0;bottom:0;width:50.6%;background:#3b0d15 url(velvet.webp) 0 0/auto 100% repeat-x;transition:transform 1.9s var(--cvq) .12s;will-change:transform;backface-visibility:hidden;contain:paint}
+.cv-h::before{content:"";position:absolute;inset:0;background:#0d0205;opacity:0;transition:opacity 1.9s var(--cvq) .12s;pointer-events:none}
+.cv.open .cv-h::before{opacity:.35}
 .cv-l{left:0;transform-origin:0 50%;box-shadow:inset -22px 0 30px -12px rgba(0,0,0,.6)}
 .cv-r{right:0;transform-origin:100% 50%;background-position:right 0;box-shadow:inset 22px 0 30px -12px rgba(0,0,0,.6)}
 .cv-h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,2,4,.55),rgba(10,2,4,0) 14%,rgba(10,2,4,0) 82%,rgba(10,2,4,.35));pointer-events:none}
@@ -36,8 +38,9 @@
 .cv.open{background:transparent}
 .cv.open .cv-mid{opacity:0;transform:scale(.97)}
 .cv.open .cv-go{opacity:0}
-.cv.open .cv-l,.cv.open .cv-r{transform:scaleX(.1);filter:brightness(.75)}
-.cv.gone{opacity:0;transition:opacity .6s var(--eo) .9s;pointer-events:none}
+.cv.open .cv-l{transform:translateX(-1.5%) scaleX(.09)}
+.cv.open .cv-r{transform:translateX(1.5%) scaleX(.09)}
+.cv.gone{opacity:0;transition:opacity .7s ease;pointer-events:none}
 html.cv-lock,html.cv-lock body{overflow:hidden}
 </style>
 <div class="cv" id="cv" role="dialog" aria-label="Convite">
@@ -58,7 +61,7 @@ html.cv-lock,html.cv-lock body{overflow:hidden}
  if(location.hash&&location.hash.length>1){c.remove();}else{
  r.classList.add('cv-lock');
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let done=false;
- const open=()=>{if(done)return;done=true;c.classList.add('open');r.classList.remove('cv-lock');setTimeout(()=>c.classList.add('gone'),RM?0:600);setTimeout(()=>c.remove(),RM?300:2200);};
+ const open=()=>{if(done)return;done=true;c.classList.add('open');r.classList.remove('cv-lock');setTimeout(()=>c.classList.add('gone'),RM?0:1450);setTimeout(()=>c.remove(),RM?300:2250);};
  c.addEventListener('click',open);
  addEventListener('keydown',e=>{if(!done&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();open();}});}}
 </script>
